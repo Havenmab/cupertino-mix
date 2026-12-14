@@ -1,0 +1,38 @@
+MelSpectrogramConverter: invalid DFT buffer sizes for windowLength %ld (time: %ld, freq: %ld, real: %ld, imag: %ld)
+Unexpected output keys %s
+Unexpected output description %@
+Confidence Constant Analysis: %f
+Running Constant Analysis
+Running Intitial Constant Analysis
+Running Windowed Constant Analysis: %ld, %f to %f
+Confidence Variable Analysis: %f
+Running Windowed Variable Analysis: %ld, %f to %f
+Average Variable Tempo Confidence: %f. Average Constant Tempo Confidence: %f.
+Choosing Variable Tempo.
+Choosing Constant Tempo.
+vImage Histogram calculation error %ld
+Key analyzer cancelled
+KeyAnalyzer: invalid flush shape (pending: %ld, accumulator: %ld, classCount: %ld)
+KeyAnalyzer: invalid accumulate shape (classCount: %ld, accumulator: %ld)
+KeyAnalyzer: prediction scalars %ld too small for %ld frames × %ld classes
+KeyAnalyzer: pendingOverlap %ld not a multiple of classCount %ld
+Loudness analyzer cancelled
+Loudness Analyzer failed to process audio buffer: %@
+computePeak: audio buffer missing floatChannelData
+Instrument activity analyzer cancelled
+Error in AudioAssetStreamProvider: %@
+Pace analyzer cancelled
+BiquadFilter: missing floatChannelData
+BiquadFilter: buffer too short
+BiquadFilter: missing floatChannelData on processed buffer
+Video analyzer cancelled
+PeakPicker failed to find peaks: %@
+Cancelling analysis
+StructureAnalyzer cancelling
+Structure analyzer cancelled
+Cannot add boundary at %f to end: it would be before the last existing boundary at %s for %s
+Cannot add boundary at %f to start: it would be after the first existing boundary at %f for %s
+Error in AudioStreamAdaptere: %@
+Unable to cast to AVAudioPCMBuffer or AVReadOnlyAudioPCMBuffer: %s
+RhythmAnalyzer error %s
+Rhythm analyzer cancelled

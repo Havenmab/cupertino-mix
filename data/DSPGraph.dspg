@@ -1,0 +1,245 @@
+graphName SmartTransitions
+
+format audioFormat ([sampleRate] [numIns])
+
+in Input
+box Gain1 gain 1 1
+box Gain2 gain 1 1
+box Gain3 gain 1 1
+box Gain4 gain 1 1
+box AURemixFX ( aufx remx appl ) 1 1
+box AUFilter ( aufx filt appl ) 1 1
+box AUHipass1 ( aufx hpas appl ) 1 1
+box AUHipass2 ( aufx hpas appl ) 1 1
+box AULowpass1 ( aufx lpas appl ) 1 1
+box AULowpass2 ( aufx lpas appl ) 1 1
+box AUDelay ( aufx dely appl ) 1 1
+box AUReverb ( aufx rvb2 appl ) 1 1
+box Mixer mix 2 1
+out Output
+
+wire ( Input 0 ) ( Gain1 0 ) audioFormat
+wire ( Gain1 0 ) ( AURemixFX 0 ) audioFormat
+wire ( AURemixFX 0 ) ( AUFilter 0 ) audioFormat
+wire ( AUFilter 0 ) ( AUHipass1 0 ) audioFormat
+wire ( AUHipass1 0 ) ( AULowpass1 0 ) audioFormat
+wire ( AULowpass1 0 ) ( Gain2 0 ) audioFormat
+wire ( AULowpass1 0 ) ( Gain3 0 ) audioFormat
+wire ( Gain2 0 ) ( AUDelay 0 ) audioFormat
+wire ( AUDelay 0 ) ( AUReverb 0 ) audioFormat
+wire ( AUReverb 0 ) ( AUHipass2 0 ) audioFormat
+wire ( AUHipass2 0 ) ( AULowpass2 0 ) audioFormat
+wire ( AULowpass2 0 ) ( Gain4 0 ) audioFormat
+wire ( Gain3 0 ) ( Mixer 0 ) audioFormat
+wire ( Gain4 0 ) ( Mixer 1 ) audioFormat
+wire ( Mixer 0 ) ( Output 0 ) audioFormat
+
+param Ga1g 1 in
+wireGraphParam Ga1g (Gain1 0 0)
+
+param Ga2g 1 in
+wireGraphParam Ga2g (Gain2 0 0)
+
+param Ga3g 1 in
+wireGraphParam Ga3g (Gain3 0 0)
+
+param Ga4g 0 in
+wireGraphParam Ga4g (Gain4 0 0)
+
+param RXxt 120.0 in
+wireGraphParam RXxt (AURemixFX 0 0)
+
+param RXae 0 in
+wireGraphParam RXae (AURemixFX 1 0)
+
+param RXaf 1000.0 in
+wireGraphParam RXaf (AURemixFX 2 0)
+
+param RXar 0.0 in
+wireGraphParam RXar (AURemixFX 3 0)
+
+param RXat 0 in
+wireGraphParam RXat (AURemixFX 32 0)
+
+param RXbe 0 in
+wireGraphParam RXbe (AURemixFX 4 0)
+
+param RXbf 1000.0 in
+wireGraphParam RXbf (AURemixFX 5 0)
+
+param RXbr 0.0 in
+wireGraphParam RXbr (AURemixFX 6 0)
+
+param RXbt 0 in
+wireGraphParam RXbt (AURemixFX 33 0)
+
+param RXpe 0 in
+wireGraphParam RXpe (AURemixFX 7 0)
+
+param RXpr 1 in
+wireGraphParam RXpr (AURemixFX 8 0)
+
+param RXpm 1.0 in
+wireGraphParam RXpm (AURemixFX 9 0)
+
+param RXve 0 in
+wireGraphParam RXve (AURemixFX 10 0)
+
+param RXvt 1.0 in
+wireGraphParam RXvt (AURemixFX 11 0)
+
+param RXvs 0.0 in
+wireGraphParam RXvs (AURemixFX 12 0)
+
+param RXvd 1.0 in
+wireGraphParam RXvd (AURemixFX 36 0)
+
+param RXvw 1.0 in
+wireGraphParam RXvw (AURemixFX 37 0)
+
+param RXde 0 in
+wireGraphParam RXde (AURemixFX 13 0)
+
+param RXdr 10 in
+wireGraphParam RXdr (AURemixFX 14 0)
+
+param RXdf 0.0 in
+wireGraphParam RXdf (AURemixFX 15 0)
+
+param RXdg 0.0 in
+wireGraphParam RXdg (AURemixFX 16 0)
+
+param RXge 0 in
+wireGraphParam RXge (AURemixFX 17 0)
+
+param RXgr 1 in
+wireGraphParam RXgr (AURemixFX 18 0)
+
+param RXgd 1.0 in
+wireGraphParam RXgd (AURemixFX 19 0)
+
+param RXgw 0.5 in
+wireGraphParam RXgw (AURemixFX 20 0)
+
+param RXgg 0.5 in
+wireGraphParam RXgg (AURemixFX 21 0)
+
+param RXgf 0.5 in
+wireGraphParam RXgf (AURemixFX 22 0)
+
+param RXfe 0 in
+wireGraphParam RXfe (AURemixFX 23 0)
+
+param RXfr 1 in
+wireGraphParam RXfr (AURemixFX 24 0)
+
+param RXfm 1.0 in
+wireGraphParam RXfm (AURemixFX 25 0)
+
+param RXff 0.0 in
+wireGraphParam RXff (AURemixFX 26 0)
+
+param RXfd 0.0 in
+wireGraphParam RXfd (AURemixFX 34 0)
+
+param RXfc 0.0 in
+wireGraphParam RXfc (AURemixFX 35 0)
+
+param RXse 0 in
+wireGraphParam RXse (AURemixFX 27 0)
+
+param RXsr 1 in
+wireGraphParam RXsr (AURemixFX 28 0)
+
+param RXsf 0.0 in
+wireGraphParam RXsf (AURemixFX 29 0)
+
+param RXsm 0.5 in
+wireGraphParam RXsm (AURemixFX 30 0)
+
+param RXte 0 in
+wireGraphParam RXte (AURemixFX 38 0)
+
+param RXtr 4 in
+wireGraphParam RXtr (AURemixFX 39 0)
+
+param RXls 0 in
+wireGraphParam RXls (AURemixFX 31 0)
+
+param Fcf1 2500 in
+wireGraphParam Fcf1 (AUFilter 3 0)
+
+param Fcg1 0 in   
+wireGraphParam Fcg1 (AUFilter 4 0)
+
+param Fbw1 2 in   
+wireGraphParam Fbw1 (AUFilter 5 0)
+
+param HP1f 10 in
+wireGraphParam HP1f (AUHipass1 0 0)
+
+param HP1r 0 in
+wireGraphParam HP1r (AUHipass1 1 0)
+
+param HP2f 10 in
+wireGraphParam HP2f (AUHipass2 0 0)
+
+param HP2r 0 in
+wireGraphParam HP2r (AUHipass2 1 0)
+
+param LP1f 22000 in
+wireGraphParam LP1f (AULowpass1 0 0)
+
+param LP1r 0 in
+wireGraphParam LP1r (AULowpass1 1 0)
+
+param LP2f 22000 in
+wireGraphParam LP2f (AULowpass2 0 0)
+
+param LP2r 0 in
+wireGraphParam LP2r (AULowpass2 1 0)
+
+param DLdw 0 in
+wireGraphParam DLdw (AUDelay 0 0)
+
+param DLdt 1 in
+wireGraphParam DLdt (AUDelay 1 0)
+
+param DLfb 50 in
+wireGraphParam DLfb (AUDelay 2 0)
+
+param DLlf 2500 in
+wireGraphParam DLlf (AUDelay 3 0)
+
+param RVdw 0 in
+wireGraphParam RVdw (AUReverb 0 0)
+
+param RVga 1 in
+wireGraphParam RVga (AUReverb 1 0)
+
+param RVmi 0.008 in
+wireGraphParam RVmi (AUReverb 2 0)
+
+param RVma 0.05 in
+wireGraphParam RVma (AUReverb 3 0)
+
+param RVlf 1 in
+wireGraphParam RVlf (AUReverb 4 0)
+
+param RVhf 0.5 in
+wireGraphParam RVhf (AUReverb 5 0)
+
+param RVrr 1 in
+wireGraphParam RVrr (AUReverb 6 0)
+
+param bypa 1 in
+box BypassProperty property_cast 0 0
+wireGraphParam bypa (BypassProperty 0 input)
+wireProperty (BypassProperty ui32 output) (AURemixFX 21 global)
+wireProperty (BypassProperty ui32 output) (AUFilter 21 global)
+wireProperty (BypassProperty ui32 output) (AUHipass1 21 global)
+wireProperty (BypassProperty ui32 output) (AUHipass2 21 global)
+wireProperty (BypassProperty ui32 output) (AULowpass1 21 global)
+wireProperty (BypassProperty ui32 output) (AULowpass2 21 global)
+wireProperty (BypassProperty ui32 output) (AUDelay 21 global)
+wireProperty (BypassProperty ui32 output) (AUReverb 21 global)

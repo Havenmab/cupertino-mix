@@ -1,0 +1,54 @@
+2c0b47118:     	pacibsp
+2c0b4711c:     	stp	d11, d10, [sp, #-0x60]!
+2c0b47120:     	stp	d9, d8, [sp, #0x10]
+2c0b47124:     	stp	x24, x23, [sp, #0x20]
+2c0b47128:     	stp	x22, x21, [sp, #0x30]
+2c0b4712c:     	stp	x20, x19, [sp, #0x40]
+2c0b47130:     	stp	x29, x30, [sp, #0x50]
+2c0b47134:     	add	x29, sp, #0x50
+2c0b47138:     	mov.16b	v8, v0
+2c0b4713c:     	mov	x22, x3
+2c0b47140:     	mov	x23, x2
+2c0b47144:     	mov	x21, x1
+2c0b47148:     	mov	x20, x0
+2c0b4714c:     	bl	0x2c0b4747c <__text+0xcf9d4>
+2c0b47150:     	mov	x19, x0
+2c0b47154:     	mov	x1, x23
+2c0b47158:     	mov	x2, x22
+2c0b4715c:     	bl	0x2c0b47788 <__text+0xcfce0>
+2c0b47160:     	mov	x22, x0
+2c0b47164:     	mov	x23, x1
+2c0b47168:     	mov	x2, x20
+2c0b4716c:     	mov	x3, x21
+2c0b47170:     	bl	0x2c0b477dc <__text+0xcfd34>
+2c0b47174:     	tbnz	w0, #0x0, 0x2c0b471cc <__text+0xcf724>
+2c0b47178:     	and	w8, w23, #0xff
+2c0b4717c:     	fmov	d0, x22
+2c0b47180:     	mov	x9, #0x404e000000000000 ; =4633641066610819072
+2c0b47184:     	fmov	d10, x9
+2c0b47188:     	fdiv	d1, d10, d0
+2c0b4718c:     	cmp	w8, #0x1
+2c0b47190:     	fcsel	d0, d1, d0, eq
+2c0b47194:     	bl	0x2c80d50e0
+2c0b47198:     	mov.16b	v9, v0
+2c0b4719c:     	and	w8, w21, #0xff
+2c0b471a0:     	fmov	d0, x20
+2c0b471a4:     	fdiv	d1, d10, d0
+2c0b471a8:     	cmp	w8, #0x1
+2c0b471ac:     	fcsel	d0, d1, d0, eq
+2c0b471b0:     	bl	0x2c80d50e0
+2c0b471b4:     	fabd	d0, d9, d0
+2c0b471b8:     	fcmp	d0, d8
+2c0b471bc:     	b.ls	0x2c0b471c8 <__text+0xcf720>
+2c0b471c0:     	mov	w19, #0xfc              ; =252
+2c0b471c4:     	b	0x2c0b471cc <__text+0xcf724>
+2c0b471c8:     	orr	w19, w19, #0xffffff80
+2c0b471cc:     	mov	x0, x19
+2c0b471d0:     	ldp	x29, x30, [sp, #0x50]
+2c0b471d4:     	ldp	x20, x19, [sp, #0x40]
+2c0b471d8:     	ldp	x22, x21, [sp, #0x30]
+2c0b471dc:     	ldp	x24, x23, [sp, #0x20]
+2c0b471e0:     	ldp	d9, d8, [sp, #0x10]
+2c0b471e4:     	ldp	d11, d10, [sp], #0x60
+2c0b471e8:     	retab
+2c0b471ec:     	cbz	w1, 0x2c0b47250 <__text+0xcf7a8>

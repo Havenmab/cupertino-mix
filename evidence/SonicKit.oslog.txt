@@ -1,0 +1,11 @@
+[AC] Download task was not started for %s because daily NAND write at (%lluKB exceeded %ldKB limit)
+[AC] Starting download task for asset at %s -> %s
+[AC] No cached asset found for url %s
+[AC] Cached asset for %s became unavailable: %@; falling back to online asset
+[AC] Found cached asset for url %s -> %s
+[AC] Downloaded asset at %s is not valid
+[AC] Failed to import asset at %s to cache: %@
+[AC] Imported downloaded asset at %s to cache at %s
+[AC] Asset download task for %s did complete with error: %@
+[AC] Asset download task for %s will download to: %s
+[AC] Cancelling AV download task for %s

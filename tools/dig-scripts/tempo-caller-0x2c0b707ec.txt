@@ -1,0 +1,57 @@
+2c0b707f0:     	add	x0, x19, #0x1a8
+2c0b707f4:     	add	x1, x19, #0xb8
+2c0b707f8:     	mov	w2, #0xaa               ; =170
+2c0b707fc:     	bl	0x2c80d5170
+2c0b70800:     	adrp	x8, 0x2c0bee000
+2c0b70804:     	ldr	d0, [x8, #0x848]
+2c0b70808:     	add	x0, x19, #0x1a8
+2c0b7080c:     	mov	x1, x20
+2c0b70810:     	mov	x2, x22
+2c0b70814:     	bl	0x2c0b71a4c <__text+0xf9fa4>
+2c0b70818:     	and	w26, w0, #0xff
+2c0b7081c:     	adrp	x8, 0x2c0bee000
+2c0b70820:     	ldr	d0, [x8, #0x8d0]
+2c0b70824:     	add	x0, x19, #0x1a8
+2c0b70828:     	mov	x1, x20
+2c0b7082c:     	mov	x2, x22
+2c0b70830:     	bl	0x2c0b71a4c <__text+0xf9fa4>
+2c0b70834:     	and	w8, w0, #0xff
+2c0b70838:     	cmp	w8, #0xfb
+2c0b7083c:     	mov	w8, #0xfc               ; =252
+2c0b70840:     	ccmp	w26, w8, #0x0, ls
+2c0b70844:     	fmov	d9, #1.00000000
+2c0b70848:     	movi.2d	v10, #0000000000000000
+2c0b7084c:     	fcsel	d8, d10, d9, lo
+2c0b70850:     	add	x0, x19, #0x1a8
+2c0b70854:     	mov	x1, x22
+2c0b70858:     	bl	0x2c0b70a24 <__text+0xf8f7c>
+2c0b7085c:     	mov	x2, x22
+2c0b70860:     	bl	0x2c0b70ef8 <__text+0xf9450>
+2c0b70864:     	tst	w0, #0x1
+2c0b70868:     	fcsel	d10, d9, d10, ne
+2c0b7086c:     	add	x0, x25, #0x58
+2c0b70870:     	bl	0x2c0b61474 <__text+0xe99cc>
+2c0b70874:     	tst	w0, #0x1
+2c0b70878:     	fmov	d0, #0.75000000
+2c0b7087c:     	fcsel	d11, d0, d9, ne
+2c0b70880:     	add	x0, x25, #0x58
+2c0b70884:     	movi.2d	v0, #0000000000000000
+2c0b70888:     	fmov	d1, #1.00000000
+2c0b7088c:     	fmov	d2, #1.00000000
+2c0b70890:     	bl	0x2c0b62090 <__text+0xea5e8>
+2c0b70894:     	and	w8, w1, #0xff
+2c0b70898:     	fmov	d0, x0
+2c0b7089c:     	cmp	w8, #0x1
+2c0b708a0:     	fcsel	d9, d9, d0, eq
+2c0b708a4:     	adrp	x1, 0x2e27cd000
+2c0b708a8:     	add	x1, x1, #0xfb8
+2c0b708ac:     	adrp	x2, 0x2dd7bf000
+2c0b708b0:     	add	x2, x2, #0x748
+2c0b708b4:     	adrp	x16, 0x2d8089000
+2c0b708b8:     	ldr	x16, [x16, #0x8b8]
+2c0b708bc:     	mov	x17, #0x7ca8            ; =31912
+2c0b708c0:     	pacia	x16, x17
+2c0b708c4:     	mov	x3, x16
+2c0b708c8:     	mov	x0, #0x0                ; =0
+2c0b708cc:     	bl	0x2c0b6c5d8 <__text+0xf4b30>
+2c0b708d0:     	add	x1, x19, #0x168
