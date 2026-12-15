@@ -327,7 +327,7 @@ def blob_array(wdata, offset, dtype, shape):
     if dtype == 'uint1':
         nbytes = (numel + 7) // 8
         raw = wdata[offset + 64: offset + 64 + nbytes]
-        bits = np.unpackbits(np.frombuffer(raw, dtype=np.uint8))[:numel]
+        bits = np.unpackbits(np.frombuffer(raw, dtype=np.uint8), bitorder=os.environ.get('MIL_MASK_BITORDER', 'little'))[:numel]
         return bits.reshape(shape).astype(np.uint8)
     if dtype.startswith('uint') and dtype[4:].isdigit() and int(dtype[4:]) not in (8, 16, 32, 64):
         # n-bit packed palettization indices (uint2/uint3/uint4/uint6)

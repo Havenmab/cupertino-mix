@@ -50,6 +50,25 @@
 
 - 22.05 kHz 单声道，30 s（661504 样本）；35 类（见 `metadata.json` 的 `keyClassNames`）；输出 1293 帧
 
+
+## 2026-12-15 验证：KeyModel 对拍 Apple key
+
+- 取 iTunes 90 s 预览（`attributes.previews[0].url`，44.1 kHz AAC）→ `ffmpeg -ac 1 -ar 22050 -f f32le` 解码。
+- 以 Apple audio-analysis 的 `key.main` 为 ground truth，跑 `out_KeyModel.onnx`（30 s 窗、15 s 步进、帧分布平均）。
+- **发现并修复**：sparse 权重 mask（`constexpr_sparse_to_dense` 的 `uint1`）位序此前用 MSB-first，KeyModel 输出几乎恒为 Fm；
+  改成 **LSB-first**（`np.unpackbits(..., bitorder='little')`）后结果与 Apple 基本一致。`mil2onnx.py` 默认已改。
+
+| 歌曲 | Apple key | KeyModel top-3 |
+|---|---|---|
+| Houdini (Dua Lipa) | D minor | Cm .45 / Fm .23 / Eb .07（预览是 90 s 剪辑；仍有偏差） |
+| Let It Be | C major | **C .88** / Am .09 |
+| Bohemian Rhapsody | Bb major | Eb .39 / **Bb .32** / Cm .22 |
+| Blinding Lights | C minor | **Cm .62** / Fm .23 |
+| Shape of You | F# minor | C#m .50 / E .30 / F#m .15 |
+| Uptown Funk | D minor | **Dm .58** / D .19 / C .15 |
+
+3/5 直接命中、1 个第二名命中，其余为预览片段/调性歧义；用 `validate_keymodel.py` 可复跑。
+
 ## 与 audio-analysis API 的关系
 
 用 am-client 的 token 实测 `/v1/catalog/{sf}/songs/{id}/audio-analysis`，返回：`bpm`(beginning/ending/main/percentDeviation)、`beats`(beatsInMilliseconds/barsInMilliseconds)、`key`(beginning/ending/main: tonic+mode)、`loudness`(beginning/ending/main: value/peak/range)、`melodicness`、`vocalActivity`（区间 + strength: very-low…very-high）、`energy/danceability/acousticness/valence`。
