@@ -67,7 +67,10 @@ def stft_power(x, n_fft, hop, center=True):
     frames = 1 + (len(x) - n_fft) // hop
     idx = np.arange(n_fft)[None, :] + hop * np.arange(frames)[:, None]
     seg = x[idx] * win[None, :]
-    spec = np.fft.rfft(seg, n=n_fft, axis=1)
+    # The MusicUnderstanding front-end normalises the FFT (power ~ |rfft|^2 / n_fft): the model's
+    # in-graph running mean sits around -30 dB and its clamp floor at -50 dB, which matches this
+    # scaling (10*log10(n_fft) = 33.1 dB lower than an unnormalised rfft power).
+    spec = np.fft.rfft(seg, n=n_fft, axis=1) / np.sqrt(n_fft)
     return (np.abs(spec) ** 2).astype(np.float32)
 
 

@@ -80,3 +80,10 @@
 - DownbeatTracker 的 3 个 conditioning 特征定义（反汇编 / 对照 `MusicUnderstanding` 调用点）
 - mel 滤波器的精确细节（HTK vs Slaney、norm、周期 Hann）尚未用参考输出校验——先用 Apple API 的 key/vocalActivity 做交叉验证
 - ONNX 体积（fp32 膨胀到 80 MB）→ 保留 fp16 或做 int8 量化再进 APK
+
+## 2026-12-15 验证：mel 前端标定（StructuralFeatures）
+
+- 用 Apple 的 metadata.json 里模型自带 normalizer 反推输入量级：backbone_normalizer_running_mean 在 -50..-20 dB（均值 -29.9），1/std 均值 0.17（≈std 12 dB）。
+- 我们的前端原先用未归一化 rfft 功率 → mel 均值 +8 dB（偏高约 33 dB，恰是 10*log10(n_fft=2048)）；改成 spec = rfft(seg)/sqrt(n_fft)（功率 ≈ |rfft|²/n_fft）后 mel 均值 -25 ~ -28 dB、std 13 与模型隐含分布一致。
+- 用修正后的前端跑 StructuralFeatures（24 kHz / win 2048 / hop 1200 / 256 mel / dB）：phrases 峰值落在小节网格上（Uptown Funk 115 bpm：每 ~2 小节一次；Let It Be 72 bpm：每 ~2 小节一次），sections 峰值在 8/16/20/36 小节附近 —— 结构合理（没有独立 ground truth，属一致性检查）。
+- mel_frontend.py 已按此修正；validate_keymodel.py 之外暂未加结构化脚本。
