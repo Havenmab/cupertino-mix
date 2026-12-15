@@ -1,0 +1,206 @@
+# Swift reflection layouts extracted from MusicUnderstanding.reflstr / __swift5_fieldmd
+# (nested types named Configuration appear multiple times; fields are in declaration order)
+
+### PreProcessor [class] flags=0x80000050 addr=0x24eb724ac nf=4
+    numMelBins: Si  flags=0x0
+    numConditioning: Si  flags=0x2
+    minValue: Sf  flags=0x2
+    maxValue: Sf  flags=0xffff8624
+
+### ModelInputCollector [class] flags=0x80000050 addr=0x24eb72504 nf=4
+    overlapFeatures: Si  flags=0x0
+    numMelBins: Si  flags=0x0
+    modelInputLength: Si  flags=0x2
+    melSpectrum: SaySfG  flags=0xffff862c
+
+### ModelOutputCollector [class] flags=0x80000050 addr=0x24eb72540 nf=10
+    overlapFeatures: Si  flags=0x0
+    overlapPostprocessing: Si  flags=0x0
+    windowSizePostprocessing: Si  flags=0x2
+    beatActivations: SaySfG  flags=0x2
+    beatNoDownbeatActivations: SaySfG  flags=0x2
+    downbeatActivations: SaySfG  flags=0x2
+    tempo: SaySiG  flags=0x2
+    beatsPerBar: SaySiG  flags=0x2
+    offsetFeatures: Si  flags=0x2
+    offsetPostprocessing: Si  flags=0xffff85b2
+
+### BeatTracker [struct] flags=0x100051 addr=0x24eb72e48 nf=9
+    configuration: q�
+  flags=0x0
+    model: ����  flags=0x0
+    audioProvider: ����  flags=0x0
+    fftProcessor: s�
+  flags=0x0
+    melFilterBank: ɽ��  flags=0x0
+    preProcessor: ����  flags=0x0
+    inputCollector: e���  flags=0x0
+    outputCollector: ����  flags=0x0
+    postProcessor: u�
+  flags=0xffff87de
+
+### DownbeatHMM [class] flags=0x80000050 addr=0x24eb73160 nf=2
+    configuration: ���  flags=0x0
+    hintPenalty: Sf  flags=0xffff854e
+
+### DownbeatHMMConfiguration [struct] flags=0x100051 addr=0x24eb7319c nf=5
+    timeSignaturesToConsider: Say,�
+G  flags=0x0
+    states: SayH���G  flags=0x0
+    transitions: Say"���G  flags=0x0
+    timeSignatureToEncoding: SDy�
+SiG  flags=0x0
+    encodingToTimeSignature: SDySi
+�
+G  flags=0xffff851c
+
+### DownbeatHMMState [struct] flags=0x100051 addr=0x24eb731d4 nf=3
+    type: Si  flags=0x0
+    isDownbeat: Sb  flags=0x0
+    timeSignature: Si  flags=0xffff84ee
+
+### DownbeatHMMTransition [struct] flags=0x100051 addr=0x24eb731b8 nf=3
+    from: Si  flags=0x0
+    to: Si  flags=0x0
+    density: Sf  flags=0xffff8416
+
+### HintType [enum] flags=0x52 addr=0x24eb72a90 nf=0
+    beat: ?  flags=0x0
+    tempo: ?  flags=0x0
+    timeSignature: ?  flags=0xffff8a5e
+
+### Hint [struct] flags=0x100051 addr=0x24eb72aac nf=8
+    type: ����  flags=0x0
+    time: Sd  flags=0x0
+    frame: Si  flags=0x2
+    weight: Sd  flags=0x2
+    bpm: Sd  flags=0x2
+    allowedDeviation: Sd  flags=0x2
+    isDownbeat: Sb  flags=0x2
+    timeSignature: ��
+  flags=0xffff89f4
+
+### TimeSignature [struct] flags=0x100051 addr=0x24eb72a74 nf=2
+    numerator: Si  flags=0x0
+    denominator: Si  flags=0xffff8a8c
+
+### BeatTrackerResult [struct] flags=0x100051 addr=0x24eb72a3c nf=2
+    beats: Say����G  flags=0x0
+    constantTempo: Sb  flags=0xffff8ae2
+
+### Beat [struct] flags=0x100051 addr=0x24eb72a58 nf=3
+    timepoint: Sd  flags=0x2
+    isDownbeat: Sb  flags=0x2
+    timeSignature: ��
+  flags=0xffff7fba
+
+### PulseTrain [class] flags=0x80000050 addr=0x24eb72d7c nf=7
+    length: Si  flags=0x0
+    framesPerSecond: Sd  flags=0x2
+    tempo: Sd  flags=0x2
+    lag: Sd  flags=0x2
+    pulseTrain: SaySfG  flags=0x2
+    spikes: SaySi_SftG  flags=0x0
+    baseValue: Sf  flags=0xffff88c8
+
+### PostProcessor [class] flags=0x80000050 addr=0x24eb730cc nf=11
+    predictions: ����  flags=0x0
+    configuration: ����  flags=0x0
+    beatTrackerHints: Say��
+G  flags=0x0
+    maxAllowedTempo: Si  flags=0x2
+    numProcessedBlocks: Si  flags=0x2
+    computeVariableTempo: Sb  flags=0x2
+    computeConstantTempo: Sb  flags=0x2
+    beatsConstantTempo: Say����G  flags=0x2
+    beatsVariableTempo: Say����G  flags=0x2
+    summedConstantTempoConfidence: Sd  flags=0x2
+    summedVariableTempoConfidence: Sd  flags=0xffff8616
+
+### PostProcessorConfiguration [struct] flags=0x100051 addr=0x24eb73108 nf=5
+    framesPerSecond: Sd  flags=0x0
+    tempoDimension: Si  flags=0x0
+    bpbDimension: Si  flags=0x0
+    forceVariableTempo: Sb  flags=0x0
+    forceConstantTempo: Sb  flags=0xffff8568
+
+### ModelConfiguration [struct] flags=0x100051 addr=0x24eb72e64 nf=5
+    sequenceLength: Si  flags=0x0
+    featureDimension: Si  flags=0x0
+    tempoDimension: Si  flags=0x0
+    bpbDimension: Si  flags=0x0
+    mlModelConfiguration: So20MLModelConfigurationC  flags=0xffff8832
+
+### Configuration [struct] flags=0x100051 addr=0x24eb731f0 nf=12
+    sampleRate: Sd  flags=0x2
+    bufferSize: Si  flags=0x2
+    zeroPadding: Si  flags=0x2
+    fftLength: Si  flags=0x2
+    fftFramesPerSecond: Sd  flags=0x0
+    numMelBins: Si  flags=0x0
+    melFilterMinFreq: Sf  flags=0x0
+    melFilterMaxFreq: Sf  flags=0x0
+    numConditioning: Si  flags=0x0
+    overlapFeatures: Si  flags=0x0
+    overlapPostprocessing: Si  flags=0x0
+    windowSizePostprocessing: Si  flags=0xffff8428
+### Configuration [struct] flags=0x100051 addr=0x24eb736e8 nf=4
+    requestedAnalysisTypes: Shy��
+G  flags=0x2
+    analyzers: Say��
+_pG  flags=0x2
+    providers: Sayz�
+_|�
+pG  flags=0x2
+    analyzerProvider: �
+_p  flags=0xffff84f4
+
+### RhythmAnalyzer [class] flags=0x81810050 addr=0x24eb75ea4 nf=7
+    $defaultActor: BD  flags=0x0
+    analysisType: I���  flags=0x0
+    resultStream: ScsyS�
+>Y�_pG  flags=0x0
+    resultContinuation: y�yY�
+Dq�_p_G  flags=0x2
+    state: ��
+  flags=0x0
+    bufferProvider: ��
+  flags=0x0
+    convertedAudioBufferProvider: ��
+  flags=0xffff808e
+
+### RhythmResult [struct] flags=0x100051 addr=0x24eb74c60 nf=3
+    beats: Sayv�
+G  flags=0x0
+    bars: Sayv�
+G  flags=0x0
+    beatsPerMinute: SfSg  flags=0xffff82b8
+
+### DownbeatTracker [class] flags=0x80000050 addr=0x24eb761bc nf=1
+    model: So7MLModelC  flags=0xffff7fc4
+
+### DownbeatTrackerInput [class] flags=0x80000050 addr=0x24eb760b4 nf=1
+    input: So12MLMultiArrayC  flags=0xffff7ff0
+
+### DownbeatTrackerOutput [class] flags=0x80000050 addr=0x24eb76118 nf=1
+    provider: #���_p  flags=0xffff7fda
+
+### DownbeatHMMConstructor [class] flags=0x80000050 addr=0x24eb725b4 nf=4
+    timeSignaturesToConsider: Say,�
+G  flags=0x2
+    states: SayR���G  flags=0x2
+    timeSignatureToEncoding: SDy�
+SiG  flags=0x2
+    encodingToTimeSignature: SDySi
+�
+G  flags=0xffff8550
+
+### MetroDownbeatHMMState [struct] flags=0x100051 addr=0x24eb72638 nf=7
+    index: Si  flags=0x0
+    isDownbeat: Sb  flags=0x0
+    isDownbeatPredecessor: Sb  flags=0x0
+    type: Si  flags=0x0
+    encodedTimeSignature: Si  flags=0x0
+    timeSignature: ��
+  flags=0x2
+    transitions: SaySi_SdtG  flags=0xffff8ce0
