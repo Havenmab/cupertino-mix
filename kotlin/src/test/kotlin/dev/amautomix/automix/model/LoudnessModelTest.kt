@@ -95,4 +95,44 @@ class LoudnessModelTest {
         assertEquals(-0.25, LoudnessModel.WINDOW_LEAD_25[0], 1e-12)
         assertEquals(-0.5, LoudnessModel.WINDOW_LEAD_50[0], 1e-12)
     }
+
+    @Test
+    fun outgoingLoudnessGateUsesAverageAndFadeRate() {
+        // 21 samples at 2 Hz, flat -20 dB over 0..10 s -> average above -30, zero fade -> pass
+        val flat = (-1..20).map { LoudnessSample(-20.0, it * 0.5) }
+        assertTrue(LoudnessModel.outgoingLoudnessGate(flat, 0.0, 10.0))
+        // a flat -35 dB region fails the average floor
+        assertFalse(LoudnessModel.outgoingLoudnessGate(flat.map { it.copy(value = -35.0) }, 0.0, 10.0))
+        // a 2 dB/s fade (-15 -> +5 dB over 10 s) fails |fadeRate| < 1.0 even though it is loud
+        val fade = (-1..20).map { LoudnessSample(-15.0 + 2.0 * it * 0.5, it * 0.5) }
+        assertEquals(2.0, LoudnessModel.fadeRate(fade), 1e-9)
+        assertFalse(LoudnessModel.outgoingLoudnessGate(fade, 0.0, 10.0))
+        // no samples in the region fails (native: samples == 0)
+        assertFalse(LoudnessModel.outgoingLoudnessGate(flat, 20.0, 30.0))
+        // an empty range passes (native: non-finite / reversed bounds pass)
+        assertTrue(LoudnessModel.outgoingLoudnessGate(flat, 5.0, 5.0))
+        // a single sample has no defined slope (NaN is not a significant fade) -> pass
+        assertTrue(LoudnessModel.fadeRate(listOf(LoudnessSample(-20.0, 1.0))).isNaN())
+        assertTrue(LoudnessModel.outgoingLoudnessGate(listOf(LoudnessSample(-20.0, 1.0)), 0.0, 2.0))
+    }
+
+    @Test
+    fun vocalActivitySequenceSamplesIntervalsAndEveryOther() {
+        val regions = listOf(
+            VocalActivityRegion(0.0, 1.0, 3),
+            VocalActivityRegion(3.0, 5.0, 2),
+        )
+        // downbeats at 0, 2, 4, 6 s: pairs (0,2)->3, (2,4)->2, (4,6)->2 (a4310 max intersection)
+        assertEquals(
+            listOf(3, 2, 2),
+            LoudnessModel.vocalActivitySequence(listOf(0.0, 2.0, 4.0, 6.0), false, regions).toList()
+        )
+        // every other downbeat kept: a single pair (0,4) -> max(3, 2) = 3
+        assertEquals(
+            listOf(3),
+            LoudnessModel.vocalActivitySequence(listOf(0.0, 2.0, 4.0, 6.0), true, regions).toList()
+        )
+        // no region in the interval -> the 5 sentinel
+        assertEquals(5, LoudnessModel.vocalStrengthBetween(10.0, 12.0, regions))
+    }
 }

@@ -149,6 +149,54 @@ object LoudnessModel {
         return maxMin != 0 && maxMin != 5
     }
 
+    /*
+     * Whole-window vocal coverage (TahoeVocalActivity.coverage / significantForCandidate) is NOT a
+     * scoring factor in the 27.2.1 planner and deliberately has no implementation here:
+     *  - TahoePlanner27.scoreStyle27 only reads TahoeDuration.leadingVocals (TahoePlanner27.java:470-477);
+     *  - the only Java callers of coverage are diagnostics (TransitionDiagnostics.java:4589-4595 and
+     *    4820-4832), where the comment says "whole-window coverage is diagnostic only and must not
+     *    force vocals=true on every pair"; significantForCandidate has no Java caller (25G83 only);
+     *  - dig-loudness.md:264-269: 27.x trailingLoudnessRatio dropped the hasVocals parameter.
+     * Task-34 verified this; see automix-gap-audit.md A9 (27.2.1 not applicable).
+     */
+
+    /**
+     * 0x2c0b71200 (TahoeClassificationOverlap.sequence): per-beat vocal strengths over a candidate
+     * window. [times] are the candidate's downbeat times; with [everyOther] set only every second
+     * downbeat is retained (lead under a double relationship, follow under a half one). For each
+     * adjacent retained pair the strongest intersecting vocal region is emitted (5 = none).
+     */
+    fun vocalActivitySequence(
+        times: List<Double>,
+        everyOther: Boolean,
+        regions: List<VocalActivityRegion>
+    ): IntArray {
+        val result = ArrayList<Int>(times.size)
+        var previous: Double? = null
+        var index = 0
+        for (time in times) {
+            val keep = !everyOther || (index and 1) == 0
+            index++
+            if (!keep) continue
+            val last = previous
+            if (last != null) result.add(vocalStrengthBetween(last, time, regions))
+            previous = time
+        }
+        return result.toIntArray()
+    }
+
+    /** a4310: inclusive intersection, maximum strength; 5 when no region intersects. */
+    fun vocalStrengthBetween(start: Double, end: Double, regions: List<VocalActivityRegion>): Int {
+        var maximum = 5
+        var found = false
+        for (region in regions) {
+            if (end < region.start || region.end < start) continue
+            maximum = if (found) maxOf(maximum, region.strength) else region.strength
+            found = true
+        }
+        return maximum
+    }
+
     /**
      * Outgoing start sample: scan [max(end - 10s, 0), end] for the first sample
      * with level > -30 dB; fall back to the last sample in that range.
@@ -161,5 +209,41 @@ object LoudnessModel {
         val start = maxOf(0.0, endTime - CEILING_LOOKBACK_SECONDS)
         val inRange = samples.filter { it.songTime >= start && it.songTime <= endTime }
         return inRange.firstOrNull { it.value > ceiling } ?: inRange.lastOrNull()
+    }
+
+    /**
+     * Outgoing candidate loudness gate (25G83 0x27ecc9568 / TahoeSmartCrossFade
+     * evaluateOutgoingLoudnessGate): the samples whose songTime lies in [start, end] must exist
+     * (no samples fails), have an arithmetic mean above -30 dB and a least-squares fade rate
+     * with |slope| < 1.0 dB/s. An empty or reversed range passes (native: non-finite start/end).
+     */
+    fun outgoingLoudnessGate(samples: List<LoudnessSample>, start: Double, end: Double): Boolean {
+        if (!(end > start)) return true
+        val region = samples.filter { it.songTime >= start && it.songTime <= end }
+        if (region.isEmpty()) return false
+        val average = region.sumOf { it.value } / region.size
+        if (!isAverageLoudnessSignificant(average)) return false
+        val slope = fadeRate(region)
+        return !(slope.isFinite() && isFadeRateSignificant(slope))
+    }
+
+    /** Least-squares slope in dB/s; NaN when the time variance is zero (TahoeSmartCrossFade). */
+    fun fadeRate(samples: List<LoudnessSample>): Double {
+        var sumTime = 0.0
+        var sumLevel = 0.0
+        var sumTimeSquared = 0.0
+        var sumTimeLevel = 0.0
+        var count = 0
+        for (sample in samples) {
+            val time = sample.songTime
+            val level = sample.value
+            sumTime += time
+            sumLevel += level
+            sumTimeSquared += time * time
+            sumTimeLevel += time * level
+            count++
+        }
+        val denominator = count * sumTimeSquared - sumTime * sumTime
+        return if (denominator == 0.0) Double.NaN else (count * sumTimeLevel - sumTime * sumLevel) / denominator
     }
 }
