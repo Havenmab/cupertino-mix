@@ -20,17 +20,23 @@ Apple Music（iOS 27.2.1 / build 24B156）**AutoMix / Smart Transitions** 静态
 8. stability：min compatible matching bars = 8、reduced floor = 8、skipped-beat = 2；requireBeatStability 按策略（Dance/Filtered/SoftSkip=true，HipHop/Pop=false）
 9. vocal：`significant = strength ≥ 3 && strength ≠ 5`；style 9 的 factors[3] = 逐拍人声 crossing（true → 因子 0）
 10. DSP：`Gain → AURemixFX → Filter → HP/LP →（dry | delay→reverb→HP2→LP2）→ Mixer`；48 个 parameterId 已映射到图参数
+11. genre gate 的数据现实（2026-12-17 设备日志）：genre id 集合含根流派 `34`（"Music"）；J-Pop/Anime 等曲目 `relationships.genres` 可能只回根 `34`；Soundtrack（16）不在任何 family 的 allowed；无 family 匹配时客户端做一次通用 filtered 家族的无门重试（工程偏离，见 `docs/dig-genre.md`）
+12. A1 fallback / dead-air / gapless 层来自 And-Mix 25G83/26B131 参考（并非 iOS 27.2.1 原文；iOS §24.2 已证 −50 dB 阈值不在 24B156）——按 macOS-derived adapter 层处理（`docs/planner-27.2.1-rules.md` §6）
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| `docs/automix-spec.md` | 总规格 §1–§24：全部定论、证据与置信度 |
+| `docs/automix-spec.md` | 总规格 §1–§25：全部定论、证据与置信度 |
 | `docs/automix-impl.md` | 实现规格：流水线、字段级 schema、状态机 |
 | `docs/automix-recipe.md` | 24 条过渡样式完整自动化表 + DSP 图 + 参数表 |
 | `docs/dig-*.md` | 六个专项挖掘报告（tempo / tonality / loudness / stability / scoring / dsp）+ 早期合并报告 |
-| `kotlin/` | 决策链 Kotlin 骨架（36 个 .kt、86 个测试；纯 JVM，无 Android 依赖） |
+| `docs/planner-27.2.1-rules.md` | 决策链 27.2.1 运行细则：native 候选网格/trim/shift、门与打分、样式标量、RateSchedule、A1 fallback（2026-12-17 同步） |
+| `docs/dig-genre.md` | genre gate 数据现实与兼容处理（根流派 34 / J-Pop·Anime 只有根 / Soundtrack 16 / 无门重试） |
+| `docs/macos-26B131-crosscheck.md` | macOS 27.2.1（26B131）引擎对照：调度层/时钟、AutomationEffectParameter 69 项、DSPGraph 默认、FreezeReverb→CPlatinumVerb、AVAudioMix 图驱动 |
+| `kotlin/` | 决策链 Kotlin 实现 + 参考 DSP/分析/集成（61 个 .kt、183 个测试；纯 JVM，无 Android 依赖） |
 | `data/` | `TransitionStyles.json`、`DSPGraph.dspg`、`cache-index.tsv`（dyld 镜像索引） |
+| `tools/macos27/` | macOS 26B131 RE 工具与导出（dyld 映射规则、exports trie/函数起点/调用图、`aep_table.txt`、专项笔记） |
 | `tools/analysis/` | 分析脚本：缓存索引、镜像 carve、元数据 dump、配方生成、地址解析 |
 | `tools/dig-scripts/` | 各专项挖掘脚本（含 `cache2.py` / `witness.py` / `ldrref.py` 等） |
 | `evidence/` | 文本证据：类型名、字段名、oslog 字符串 dump、关键字扫描、符号表 |
@@ -61,7 +67,9 @@ python3 tools/analysis/build_recipe.py     # 生成 24 条样式规格表
 
 - 本研究仅用于互操作与学习。`data/TransitionStyles.json` 与 `data/DSPGraph.dspg` 是 Apple 随系统分发的数据，版权归 Apple，如再分发请自行评估风险。
 - `kotlin/` 为独立重写的实现骨架（未复制 And-Mix 代码），依据本仓库的静态分析结论。
-- `kotlin/` 最近一次集成修改（Scorer factor 模型、Loudness/Tonality/Stability 模型）之后尚未重新编译；首次使用请先 `./gradlew test`（依赖：Kotlin 2.0.21 / JDK 17 / kotlinx-serialization-json 1.7.3 / JUnit 5）。
+- `kotlin/` 于 2026-12-17 与客户端 `am-client` 的 `automix` 模块同步：决策链（120 测试）+ 参考 DSP/分析（54 测试）+ 参考集成 `ReferenceAdapter`（9 测试），共 **183 个测试**（1 个需真实音频 fixture 的 mel 对拍用例在 fixture 缺失时 skip）。依赖：Kotlin 2.0.21 / JDK 17（`jvmToolchain(17)`；只有 JDK 21 的机器可临时改 `jvmToolchain(21)` 本地验证）/ kotlinx-serialization-json 1.7.3 / JUnit 5。
+- `build.gradle.kts` 原先自带 `repositories { mavenCentral() }`，与 `settings.gradle.kts` 的 `RepositoriesMode.FAIL_ON_PROJECT_REPOS` 冲突导致无法配置工程；已删掉该块（仓库只在 settings 声明）。
+- 参考 DSP/分析实现（`kotlin/.../dsp/`、`analysis/`）来自客户端：AUReverb2 / SmartReverbReturn / style 8 滤波 / AUNewTimePitch / 自动化曲线 / mel frontend / loudness 曲线 / structure peaks / InstrumentActivity。注意 remix 混响用 AUReverb2 只是近似（真身 CPlatinumVerb，见 `docs/macos-26B131-crosscheck.md` §5）。
 
 ## 致谢
 

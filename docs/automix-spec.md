@@ -465,3 +465,14 @@ barFactor = (beats * k / 4) / targetBars
 - 方法学：`0x2c0bec398` 不是常量槽，而是 **os_log 参数缓冲的 4 字节 prefix**（`ldr d0; str s0,[x0]; stur arg1,[x0,#4]; strh #0x800; stur arg2,[x0,#0xe]`）——之前把它当阈值槽查找是误解
 
 - Kotlin：`LoudnessModel.vocalCrossing()`；`Scorer.score(..., crossing=)` 文档化为 vocal crossing
+
+
+## 25. 2026-12-17 增补：决策链同步 + macOS 26B131 对照 + genre 数据现实
+
+本次同步（与客户端 am-client automix 模块对齐）新增三份文档与实现，正文不改既有 §1–§24 结论：
+
+- `docs/planner-27.2.1-rules.md`：native 候选网格/trim/shift、tempo/响度门/leadingVocals/vocal crossing/stability、样式标量（`MappedAutomationValue` = bpm/beat_length/dynamic_beat_length；**纠正**「值也按 rate 映射」的说法不成立）、`RateSchedule`（ts_rate 线性 tag 128）、`FallbackStyle`（A1 fallback/dead-air/gapless，来源 And-Mix 25G83，**非 iOS 27.2.1 原文**——§24.2 已证 −50 dB 阈值不在 24B156）、诊断与 `families/ignoreGenreGate`。
+- `docs/dig-genre.md`：genre gate 的 catalog 数据现实（genre id 链含根 `34`；J-Pop/Anime 等只回根；Soundtrack 16 不在 allowed），以及客户端的数据归一化 + `families=[]` 无门 filtered 重试（工程偏离，默认由 adapter 开关控制）。
+- `docs/macos-26B131-crosscheck.md`：macOS 27.2.1（26B131）引擎补充——调度层（`Configuration.default=continuous`、`TransitionSchedulingPolicy{stepped(stepDuration), continuous}`、`SteppedSchedule.defaultStepDuration=0.2`、分发函数 0x2b5ef70fc → 0x2b5e7d5ac / 0x2b5e7eb7c / 0x2b5f1326c）、三种时钟与 `PlaybackTime`、`AutomationEffectParameter` 69 项表（`tools/macos27/aep_table.txt`）、`DSPGraph` 默认值、remix reverb 真身 `CLiveRemixerFX_FreezeReverb`→`CPlatinumVerb`（**纠正** remix 用 AUReverb2 的近似；AUX 支路才是 AUReverb2）、`AVAudioMixProcessingEffect` 图驱动与伸缩后推断（中置信）。
+
+未决项（更新 §7 状态）：`AutomationTime`/placement 解析公式与零长度 placement 语义仍**未解**；AVFCore 图与 time-pitch 顺序未证；remix reverb 完整算法仅到骨架级（高/中置信混合）。

@@ -270,3 +270,13 @@ gradle test
 - 交叉说明：automix-impl.md / automix-spec.md / automix-recipe.md。
 - 本目录只放代码与测试；不复制样式 JSON，不依赖 Android，不修改
   /home/ubuntu/ios27.2。
+
+
+## 2026-12-17 同步（决策链 27.2.1 细则 + 参考 DSP/分析/集成）
+
+- 决策链：`planner/AutoMixPlanner.kt`、`planner/FallbackStyle.kt`、`planner/Gates.kt`、`planner/PlannerConfig.kt`、`planner/Scorer.kt`、`model/LoudnessModel.kt`、`scheduler/RateSchedule.kt`（native 候选网格/trim/shift、A1 fallback/dead-air、rate 步进表；测试 120 项）。细节见 `docs/planner-27.2.1-rules.md`。
+- 参考 DSP（`dsp/`）：`AppleAutomationRamp`（自动化曲线 tag 0/64/128…）、`AutoMixReverb2`（AUReverb2 近似；remix 真身是 CPlatinumVerb，勿当最终解）、`AutoMixSmartReverbReturn`、`AutoMixStyle8Filter`、`AutoMixTimePitch`（AUNewTimePitch 移植，未接线）。
+- 参考分析（`analysis/`）：`AutoMixMelFrontend`、`AutoMixLoudnessCurve`、`AutoMixStructurePeaks`、`AutoMixInstrumentActivity`（vocal/drum/bass 激活 + 区间后处理）。
+- 参考集成（`integration/`）：`ReferenceAdapter`（`ReferenceTrack` → `TransitionInfo` → `PlannerInput` → `plan`/`fallbackPlan`/`PureDataRenderer`；含 genre 兜底重试与诊断）、`StyleScalars`（区域 bpm / `dynamic_beat_length`）、`tonalityTag`（Apple key 字符串→调性门）。
+- 运行：`./gradlew test`（JDK 17）。当前环境若只有 JDK 21，可临时把 `jvmToolchain(17)` 改成 `jvmToolchain(21)` 本地验证后再改回。183 个测试（1 个 mel 对拍用例需要真实音频 fixture，缺失时 skip）。
+- 注意：`RateSchedule` 文件头旧注释「Not wired into playback yet」已过期——客户端 `am-client` 已把它接到双 deck 速率表；本次同步未改该注释以免与上游 diff 噪声混杂。
